@@ -1,0 +1,44 @@
+{
+  "name": "pubpub-ark",
+  "version": "1.0.0",
+  "description": "Standalone zero-fork Archival Resource Key (ARK) sidecar, resolver, and HTML link rewriter for self-hosted MIT PubPub.",
+  "license": "Apache-2.0",
+  "author": "OBRA Incorporated <support@openscience.ph>",
+  "homepage": "https://github.com/pinoyseoul/pubpub-ark#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pinoyseoul/pubpub-ark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pinoyseoul/pubpub-ark/issues"
+  },
+  "keywords": [
+    "pubpub",
+    "ark",
+    "archival-resource-key",
+    "persistent-identifier",
+    "pid",
+    "n2t",
+    "open-access",
+    "scholarly-publishing"
+  ],
+  "type": "module",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "cli": "node dist/src/cli.js",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

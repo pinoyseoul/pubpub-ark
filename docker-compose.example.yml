@@ -1,0 +1,25 @@
+services:
+  pubpub-ark:
+    image: ghcr.io/pinoyseoul/pubpub-ark:latest
+    container_name: pubpub-ark
+    restart: unless-stopped
+    environment:
+      UPSTREAM_PUBPUB_URL: http://pubpub:3000
+      DATABASE_URL: postgres://pubpub:${PUBPUB_DB_PASSWORD}@postgres:5432/pubpub
+      ARK_NAAN: "99999"
+      BASE_DOMAIN: press.example.edu
+      ARK_PUB_SHOULDER: j1
+      ARK_COLLECTION_SHOULDER: c1
+      ARK_RESOLVER_BASE_URL: https://n2t.net
+      PUBLISHER_NAME: "Example University Press"
+      ARK_AUTO_MINT: "true"
+      ARK_POLL_INTERVAL_SECONDS: "60"
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    networks:
+      - pubpub_internal
+
+networks:
+  pubpub_internal:
+    external: true
