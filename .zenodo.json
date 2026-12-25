@@ -1,0 +1,39 @@
+{
+  "title": "pubpub-ark: Zero-Fork ARK Identifier Sidecar for Self-Hosted PubPub",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Ang, Nash",
+      "affiliation": "OBRAA",
+      "orcid": "0009-0001-7920-4027"
+    }
+  ],
+  "description": "Community-run PubPub journals often cannot afford recurring DOI registration fees, leaving published issues without durable, citable identifiers.\n\npubpub-ark is a zero-fork Docker sidecar that watches self-hosted PubPub releases and mints open Archival Resource Key identifiers without requiring any edits to PubPub's core codebase.",
+  "keywords": [
+    "PubPub",
+    "ARK",
+    "open access",
+    "scholarly publishing",
+    "Docker",
+    "open infrastructure"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/pinoyseoul/pubpub-ark",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://www.pubpub.org/",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://arks.org/",
+      "relation": "references"
+    }
+  ],
+  "notes": "Runs as a standalone Docker sidecar without modifying PubPub core source code. Archived in Software Heritage under Save Request #2804362."
+}

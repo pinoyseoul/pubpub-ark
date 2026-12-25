@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "pubpub-ark: Zero-Fork ARK Identifier Sidecar for Self-Hosted PubPub"
+authors:
+  - family-names: "Ang"
+    given-names: "Nash"
+    affiliation: "OBRAA"
+    orcid: "https://orcid.org/0009-0001-7920-4027"
+repository-code: "https://github.com/pinoyseoul/pubpub-ark"
+license: "Apache-2.0"
+keywords:
+  - "PubPub"
+  - "ARK"
+  - "open access"
+  - "scholarly publishing"
+  - "Docker"
+  - "open infrastructure"
