@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-24-green.svg)](Dockerfile)
 
-A standalone, zero-fork Docker sidecar enabling native **Archival Resource Key (ARK)** persistent identifiers on self-hosted **MIT PubPub** instances without modifying or rebuilding PubPub's core code.
+A plugin enabling native **Archival Resource Key (ARK)** persistent identifiers on self-hosted **MIT PubPub** instances without modifying or rebuilding PubPub's core code.
 
 ## Overview
 
