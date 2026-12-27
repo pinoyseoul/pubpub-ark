@@ -20,7 +20,7 @@ test('parseArkRequestUrl handles modern, legacy, and ARK inflections', () => {
 	assert.equal(r2?.inflection, 'erc');
 
 	const r3 = parseArkRequestUrl('/ark:99999/j1abc123?info');
-	assert.equal(r3?.inflection, 'erc');
+	assert.equal(r3?.inflection, 'commitment');
 
 	const r4 = parseArkRequestUrl('/ark:99999/j1abc123??');
 	assert.equal(r4?.inflection, 'commitment');

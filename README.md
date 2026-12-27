@@ -14,9 +14,8 @@ Stock MIT PubPub is built around paid Crossref and DataCite memberships to mint 
 `pubpub-ark` sits cleanly in front of an existing PubPub container and provides:
 
 * **Zero Core Modifications**: Runs as a ~60 MB sidecar container alongside your existing PubPub image.
-* **Automatic ARK Minting**: Assigns ARKs under your NAAN and opaque shoulder (e.g. `j1`, `c1`) to newly released Pubs and public Collections, without ever overwriting existing external DOIs (`10.xxxx`) or manual identifiers.
-* **ARK Resolution & Inflections**: Resolves `/ark:<naan>/...` with `301` redirects to canonical URLs, plus `?` / `?info` (ERC metadata) and `??` (persistence commitment) inflections per the ARK specification (`draft-kunze-ark`) for [N2T.net](https://n2t.net) longest-prefix matching.
-* **Modern-Form & Classic-Form Dual Resolution**: Emits Modern-Form ARKs (`ark:99999/...`) while seamlessly resolving legacy Classic-Form (`ark:/99999/...`) and percent-encoded (`ark%3A99999/...`) requests.
+* **Automatic ARK Minting**: Assigns ARKs under your NAAN and opaque shoulder (default `p1`) to newly released Pubs and public Collections, without ever overwriting existing external DOIs (`10.xxxx`) or manual identifiers.
+* **ARK Resolution & Inflections**: Resolves `/ark:<naan>/...` with `302` redirects to canonical URLs, plus `?info` / `??` (ERC metadata + persistence commitment) and `?` (ERC metadata) inflections per the ARK specification (`draft-kunze-ark`) for [N2T.net](https://n2t.net) longest-prefix matching.
 * **Stock PubPub Link Compatibility**: Fixes stock PubPub's hardcoded `https://doi.org/ark:...` links and `citation_doi` tags so ARK links resolve properly via `https://n2t.net/ark:...` without forking PubPub.
 
 ## Architecture
@@ -25,7 +24,7 @@ Stock MIT PubPub is built around paid Crossref and DataCite memberships to mint 
 flowchart LR
     USER["Reader / N2T.net"]
     PROXY["Reverse Proxy<br/>(Nginx / Traefik / Cloudflare)"]
-    ARK["pubpub-ark (:8080)<br/>1. /ark:* Resolver (301, ?, ??)<br/>2. HTML Meta + Link Fix<br/>3. Auto-Minter for New Releases"]
+    ARK["pubpub-ark (:8080)<br/>1. /ark:* Resolver (302, ?info, ?)<br/>2. HTML Meta + Link Fix<br/>3. Auto-Minter for New Releases"]
     PUB["Existing Stock PubPub (:3000)"]
     DB["PubPub PostgreSQL"]
 
@@ -40,7 +39,7 @@ flowchart LR
 
 | Handled by `pubpub-ark` | Passes Through Untouched |
 | :--- | :--- |
-| `/ark:<naan>/...` (`301`, `?`, `?info`, `??`) | PubPub sessions (`__Host-pubpub`), `Origin`, and `Set-Cookie` headers |
+| `/ark:<naan>/...` (`302`, `?info`, `?`, `??`) | PubPub sessions (`__Host-pubpub`), `Origin`, and `Set-Cookie` headers |
 | `<head>` meta tags (`citation_ark`, `dc.identifier`) for ARKs | External `10.xxxx` DOIs in `<head>`, UI, and citations |
 | Clickable `doi.org/ark:` → `n2t.net/ark:` links (`/__pubpub_ark/fix.js`) | WebSockets (collaborative editor), `/api/*`, uploads, and static assets |
 | Atomic ARK assignment (`WHERE doi IS NULL`) for new releases | Drafts, private Pubs, and existing manual identifiers |
@@ -49,10 +48,10 @@ flowchart LR
 
 ### 1. Register a Free ARK NAAN
 
-Request a free 5-digit NAAN at [arks.org](https://arks.org). In your NAAN record for N2T.net global resolution, set your target redirect rule to:
+Request a free 5-digit NAAN at [arks.org](https://arks.org). In your NAAN record for N2T.net global resolution, simply set your Resolver rule to:
 
 ```text
-https://<your-pubpub-domain>/ark:<YOUR_NAAN>/$id
+https://<your-pubpub-domain>/
 ```
 
 ### 2. Add `pubpub-ark` to Docker Compose
@@ -83,10 +82,10 @@ location / {
 | `DATABASE_URL` | Yes | — | PubPub PostgreSQL connection string |
 | `ARK_NAAN` | Yes | — | Your 5-digit institutional NAAN from `arks.org` (e.g. `99999`) |
 | `BASE_DOMAIN` | Yes | — | Base domain of your PubPub instance (e.g. `press.example.edu`) |
-| `ARK_PUB_SHOULDER` | No | `j1` | Reserved opaque shoulder prefix for Pubs |
-| `ARK_COLLECTION_SHOULDER` | No | `c1` | Reserved opaque shoulder prefix for Collections |
+| `ARK_PUB_SHOULDER` | No | `p1` | Reserved opaque shoulder prefix for Pubs |
+| `ARK_COLLECTION_SHOULDER` | No | `p1` | Reserved opaque shoulder prefix for Collections |
 | `ARK_RESOLVER_BASE_URL` | No | `https://n2t.net` | ARK resolver base URL |
-| `PUBLISHER_NAME` | No | *(community title)* | Organization name shown in `??` persistence commitment |
+| `PUBLISHER_NAME` | No | *(community title)* | Organization name shown in `?info` / `??` persistence commitment |
 | `ARK_AUTO_MINT` | No | `true` | Auto-mint ARKs for newly released Pubs and public Collections |
 | `ARK_POLL_INTERVAL_SECONDS` | No | `60` | Auto-minter polling interval in seconds |
 | `PORT` | No | `8080` | Port `pubpub-ark` listens on |
@@ -94,10 +93,6 @@ location / {
 > [!TIP]
 > **Read-Only Postgres Mode**: If you assign ARKs manually or via CLI rather than auto-minting, set `ARK_AUTO_MINT=false` and connect with a read-only Postgres role:
 > `GRANT SELECT ON "Pubs", "Collections", "Communities", "Releases" TO pubpub_ark_ro;`
-
-## Modern-Form vs. Classic-Form ARKs
-
-Per the [ARK Alliance July 2025 documentation update](https://arks.org/news/2025-07-28-documentation-change-from-classic-to-modern-arks/), `pubpub-ark` emits **Modern-Form ARKs** (`ark:99999/...`, resolving via `https://n2t.net/ark:...`) without a slash after `ark:`. To guarantee permanent interoperability, the resolver supports dual-resolution for legacy **Classic-Form ARKs** (`ark:/99999/...`) and percent-encoded paths (`ark%3A99999/...`).
 
 ## Admin CLI
 

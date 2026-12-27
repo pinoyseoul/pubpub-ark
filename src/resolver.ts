@@ -12,7 +12,7 @@ export type ParsedArkRequest = {
 };
 
 export type ArkResolutionResult =
-	| { status: 301; location: string }
+	| { status: 302; location: string }
 	| { status: 200; contentType: string; body: string; canonicalArk?: string }
 	| { status: 404; contentType: string; body: string }
 	| { status: 503; contentType: string; body: string; retryAfter: number };
@@ -34,7 +34,7 @@ export const parseArkRequestUrl = (rawUrl: string): ParsedArkRequest | null => {
 		inflection = 'commitment';
 		cleanPath = cleanPath.slice(0, -2);
 	} else if (cleanPath.endsWith('?info')) {
-		inflection = 'erc';
+		inflection = 'commitment';
 		cleanPath = cleanPath.slice(0, -5);
 	} else if (cleanPath.endsWith('?')) {
 		inflection = 'erc';
@@ -146,7 +146,7 @@ export const resolveArkRequest = async (
 		return {
 			status: 200,
 			contentType: 'text/plain; charset=utf-8',
-			body: `${formatCommitmentResponse(work, targetUrl, parsed.naan, config.publisherName)}\n`,
+			body: `${formatErcResponse(work, targetUrl, parsed.modernArk)}\n\n${formatCommitmentResponse(work, targetUrl, parsed.naan, config.publisherName)}\n`,
 			canonicalArk: `${config.arkResolverBaseUrl}/${parsed.modernArk}`,
 		};
 	}
@@ -161,7 +161,7 @@ export const resolveArkRequest = async (
 	}
 
 	return {
-		status: 301,
+		status: 302,
 		location: targetUrl,
 	};
 };
