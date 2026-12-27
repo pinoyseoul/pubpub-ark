@@ -153,8 +153,8 @@ const server = http.createServer(async (req, res) => {
 		if (req.method === 'GET' || req.method === 'HEAD') {
 			const resolved = await resolveArkRequest(rawUrl, db, config);
 			if (resolved) {
-				if (resolved.status === 301) {
-					res.writeHead(301, {
+				if (resolved.status === 302) {
+					res.writeHead(302, {
 						location: resolved.location,
 						'cache-control': 'public, max-age=3600',
 					});
