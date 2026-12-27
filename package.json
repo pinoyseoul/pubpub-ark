@@ -1,6 +1,6 @@
 {
   "name": "pubpub-ark",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Standalone zero-fork Archival Resource Key (ARK) sidecar, resolver, and HTML link rewriter for self-hosted MIT PubPub.",
   "license": "Apache-2.0",
   "author": "OBRA Incorporated <support@openscience.ph>",
