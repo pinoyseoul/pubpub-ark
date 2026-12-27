@@ -42,8 +42,8 @@ export const loadConfig = (): AppConfig => {
 	}
 
 	const baseDomain = requireEnv('BASE_DOMAIN').toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
-	const arkPubShoulder = (process.env.ARK_PUB_SHOULDER?.trim() || 'j1').replace(/^\/+|\/+$/g, '');
-	const arkCollectionShoulder = (process.env.ARK_COLLECTION_SHOULDER?.trim() || 'c1').replace(/^\/+|\/+$/g, '');
+	const arkPubShoulder = (process.env.ARK_PUB_SHOULDER?.trim() || 'p1').replace(/^\/+|\/+$/g, '');
+	const arkCollectionShoulder = (process.env.ARK_COLLECTION_SHOULDER?.trim() || 'p1').replace(/^\/+|\/+$/g, '');
 	const arkResolverBaseUrl = (process.env.ARK_RESOLVER_BASE_URL?.trim() || 'https://n2t.net').replace(/\/+$/, '');
 	const publisherName = process.env.PUBLISHER_NAME?.trim() || null;
 	const arkAutoMint = parseBool(process.env.ARK_AUTO_MINT, true);
